@@ -21,6 +21,10 @@ jobs:
             dist/snake.svg?color_snake=#ff5c9d&color_dots=#f1ebfd,#ffd6e7,#ffafcc,#ff85b3,#c77dff
             dist/snake-dark.svg?palette=github-dark&color_snake=#ff8fc7&color_dots=#211c2f,#4a2f5e,#7d3f7a,#c4609c,#ff8fc7
 
+      # snk's progress bar looks like a stray stripe when the graph is mostly empty
+      - name: Hide the progress bar
+        run: sed -i 's|</style>|.u{display:none}</style>|' dist/*.svg
+
       - name: Publish to the output branch
         working-directory: dist
         env:
