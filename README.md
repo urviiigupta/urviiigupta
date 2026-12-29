@@ -86,10 +86,9 @@
 
 <picture><img src="./assets/title-watch.svg" width="846" alt="The Long Watch"></picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/urviiigupta/urviiigupta/output/snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/urviiigupta/urviiigupta/output/snake.svg" width="100%" alt="A candle-gold snake winding through my contribution graph">
-</picture>
+<picture><img src="https://raw.githubusercontent.com/urviiigupta/urviiigupta/output/siege.svg" width="846" alt="Pixel art: an ember drake sets my contribution graph ablaze as ice walkers shatter, until a frost drake freezes it over again."></picture>
+
+<a href="https://urviiigupta.github.io/defend-the-wall/"><img src="./assets/btn-play.svg" width="393" alt="Play Defend the Wall: a mini game where you burn ice walkers"></a>
 
 <picture><img src="./assets/footer.svg" width="846" alt="Until next time. Pixel art: a drake asleep in the snow and a wolf howling at the moon."></picture>
 

@@ -6,6 +6,7 @@ import math
 import random
 
 import creatures as cast
+from creatures import border, snowfield, stars
 from pixel import ASSETS, Layer, Scene, font, paths, text_width
 
 NAME = "Urvi Gupta"
@@ -41,46 +42,6 @@ ICONS = {
 }
 PALE = {"X": "#e6ecfb", "o": "#5b6c9c"}
 BRASS = {"X": "#f0cd83", "o": "#8d6a2f"}
-
-
-def border(scene):
-    g = Layer(scene.w, scene.h)
-    for inset, colour in ((0, INK), (2, GOLD)):
-        w, h = scene.w - 2 * inset, scene.h - 2 * inset
-        for x, y, ww, hh in ((inset, inset, w, 1), (inset, inset + h - 1, w, 1), (inset, inset, 1, h),
-                             (inset + w - 1, inset, 1, h)):
-            g.rect(x, y, ww, hh, colour)
-    g.rect(1, 1, scene.w - 2, 1, INK)
-    g.rect(1, scene.h - 2, scene.w - 2, 1, INK)
-    g.rect(1, 1, 1, scene.h - 2, INK)
-    g.rect(scene.w - 2, 1, 1, scene.h - 2, INK)
-    for x in (1, scene.w - 4):
-        for y in (1, scene.h - 4):
-            g.rect(x, y, 3, 3, GOLD)
-            g.dot(x + 1, y + 1, "#ffe6a6")
-    scene.layer(g)
-
-
-def stars(scene, count, height, seed):
-    rnd = random.Random(seed)
-    still, twinkle = Layer(scene.w, scene.h), Layer(scene.w, scene.h)
-    for i in range(count):
-        (twinkle if i % 4 == 0 else still).dot(rnd.randrange(scene.w), rnd.randrange(height),
-                                               rnd.choice(("#5c6f9e", "#8fa3cf", "#dfe8ff")))
-    scene.layer(still)
-    scene.add(scene.pulse(paths(twinkle.im), 3.1, .15))
-
-
-def snowfield(w, h, level, swell):
-    g = Layer(w, h)
-    for x in range(w):
-        y = round(level + math.sin(x / 31) * swell + math.sin(x / 11))
-        g.rect(x, y, 1, h - y, "#b4c5e3")
-        for i, colour in enumerate(("#f4f8ff", "#dde8fa", "#cbdaf3")):
-            g.dot(x, y + i, colour)
-    g.dither(0, h - 10, w, 5, "#8c9fc7", 6)
-    g.dither(0, h - 5, w, 5, "#8c9fc7", 12)
-    return g
 
 
 # ---------------------------------------------------------------- hero
@@ -314,6 +275,29 @@ def button():
     s.save("btn-raven.svg")
 
 
+def play_button():
+    words = ("DEFEND THE WALL", "a mini game - click to play")
+    W, H = 42 + max(text_width(words[0], CAPS), text_width(words[1], BODY)), 32
+    s = Scene(W, H, "Play Defend the Wall: fly the drake and burn the ice walkers")
+    g = Layer(W, H)
+    g.rect(0, 1, W, H - 2, INK)
+    g.rect(1, 0, W - 2, H, INK)
+    g.rect(1, 1, W - 2, H - 2, GOLD)
+    g.rect(2, 2, W - 4, H - 4, "#5a1a26")
+    g.dither(2, H // 2, W - 4, H // 2 - 2, "#3a0f1a", 9)
+    g.rect(7, 7, 19, 18, GOLD)
+    g.rect(8, 8, 17, 16, "#141d36")
+    g.text(33, 9, words[0], CAPS, "#ffe9bd", outline=INK)
+    g.text(33, 20, words[1], BODY, "#f4c56c", outline=INK)
+    s.layer(g)
+    arrow = Layer(W, H)
+    arrow.sprite(13, 11, ("XX.......", "XXXX.....", "XXXXXX...", "XXXXXXXX.", "XXXXXXXXX", "XXXXXXXX.", "XXXXXX...",
+                          "XXXX.....", "XX......."), BRASS)
+    s.add(s.pulse(paths(arrow.im), 1.2, .3))
+    s.save("btn-play.svg")
+    return W * 3
+
+
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
     hero()
@@ -335,5 +319,6 @@ if __name__ == "__main__":
     work("grader", "ANSWER GRADER", "Scores written exam answers with NLP and a language model.",
          ("Python", "NLTK", "OpenAI"), "quill")
     footer()
+    play_button()
     for f in sorted(ASSETS.glob("*.svg")):
         print("%-22s %6.1f KB" % (f.name, f.stat().st_size / 1024))

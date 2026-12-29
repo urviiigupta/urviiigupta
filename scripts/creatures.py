@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw
 from pixel import Layer, paths
 
 OUT = "#140a14"
+INK, GOLD = "#060914", "#b8924e"
 
 
 def blank(w, h):
@@ -199,11 +200,11 @@ def drake_wing(pose, near=True):
     return g
 
 
-def fire(length, seed):
+def fire(length, seed, size=84):
     """A breath that leaves the top-right corner and rolls down to the left."""
-    g = Layer(84, 84)
+    g = Layer(size, size)
     rnd = random.Random(seed)
-    ox, oy, dx, dy = 80, 4, -.66, .75
+    ox, oy, dx, dy = size - 4, 4, -.66, .75
     puffs = []
     s = 0.0
     while s < 82 * length:
@@ -291,6 +292,35 @@ def far_revenant(step):
             if ch == "X" and (y == 0 or rows[y - 1][x] == "."):
                 g.dot(x, y, "#7f9bd3")
     return g
+
+
+WALKER = ("....XXXX......", "...XXXXXX.....", "...XffffX...i.", "...XefefX..iii", "...XffffX...i.", "..XXXffXXX..s.",
+          ".iXXXXXXXXXXs.", "i.XXXXXXXX..s.", "..XXXXXXXX..s.", "..XXXXXXXXX.s.", ".XXXXXXXXXX.s.",
+          ".XXXXXXXXXX.s.", ".X.XXXXXX.X.s.")
+LEGS = (("..XX....XX..s.", "..XX....XX..s.", ".XXX....XXX.s."), ("....XX.XX...s.", "....XX.XX...s.", "...XXX.XXX..s."))
+
+
+def walker(step):
+    g = Layer(14, 16)
+    rows = WALKER + LEGS[step]
+    g.sprite(0, 0, rows, {"X": "#1b2648", "f": "#a8cbea", "e": "#8ffcff", "i": "#d6f4ff", "s": "#93a8d6"})
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch == "X" and (y == 0 or rows[y - 1][x] == "." or x == 0 or row[x - 1] == "."):
+                g.dot(x, y, "#6f8fce")
+    return g
+
+
+def recolour(layer, mapping):
+    out = Layer(layer.w, layer.h)
+    px = layer.im.load()
+    for y in range(layer.h):
+        for x in range(layer.w):
+            r, g, b, a = px[x, y]
+            if a:
+                c = "#%02x%02x%02x" % (r, g, b)
+                out.dot(x, y, mapping.get(c, c))
+    return out
 
 
 # ---------------------------------------------------------------- wolf and ravens
@@ -581,4 +611,45 @@ def smoke(step):
     for x, y, r in (((9, 17, 1),), ((8, 13, 2), (11, 18, 1)), ((6, 8, 3), (10, 15, 1)), ((5, 3, 2),))[step]:
         g.ellipse(x - r, y - r, x + r, y + r, "#8c9abc")
         g.dot(x - 1, y - r + 1, "#c3cde4")
+    return g
+
+
+# ---------------------------------------------------------------- scene furniture
+def border(scene):
+    g = Layer(scene.w, scene.h)
+    for inset, colour in ((0, INK), (2, GOLD)):
+        w, h = scene.w - 2 * inset, scene.h - 2 * inset
+        for x, y, ww, hh in ((inset, inset, w, 1), (inset, inset + h - 1, w, 1), (inset, inset, 1, h),
+                             (inset + w - 1, inset, 1, h)):
+            g.rect(x, y, ww, hh, colour)
+    g.rect(1, 1, scene.w - 2, 1, INK)
+    g.rect(1, scene.h - 2, scene.w - 2, 1, INK)
+    g.rect(1, 1, 1, scene.h - 2, INK)
+    g.rect(scene.w - 2, 1, 1, scene.h - 2, INK)
+    for x in (1, scene.w - 4):
+        for y in (1, scene.h - 4):
+            g.rect(x, y, 3, 3, GOLD)
+            g.dot(x + 1, y + 1, "#ffe6a6")
+    scene.layer(g)
+
+
+def stars(scene, count, height, seed):
+    rnd = random.Random(seed)
+    still, twinkle = Layer(scene.w, scene.h), Layer(scene.w, scene.h)
+    for i in range(count):
+        (twinkle if i % 4 == 0 else still).dot(rnd.randrange(scene.w), rnd.randrange(height),
+                                               rnd.choice(("#5c6f9e", "#8fa3cf", "#dfe8ff")))
+    scene.layer(still)
+    scene.add(scene.pulse(paths(twinkle.im), 3.1, .15))
+
+
+def snowfield(w, h, level, swell):
+    g = Layer(w, h)
+    for x in range(w):
+        y = round(level + math.sin(x / 31) * swell + math.sin(x / 11))
+        g.rect(x, y, 1, h - y, "#b4c5e3")
+        for i, colour in enumerate(("#f4f8ff", "#dde8fa", "#cbdaf3")):
+            g.dot(x, y + i, colour)
+    g.dither(0, h - 10, w, 5, "#8c9fc7", 6)
+    g.dither(0, h - 5, w, 5, "#8c9fc7", 12)
     return g
