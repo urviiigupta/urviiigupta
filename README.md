@@ -10,61 +10,27 @@
 
 <picture><img src="./assets/title-deeds.svg" width="846" alt="Deeds"></picture>
 
-<sub>Select a banner to unfold its story.</sub>
+<p>
+<picture><img src="./assets/shield-babel.svg" width="135" alt="Babel: a two-pass AI translator, two-time hackathon winner"></picture>
+<picture><img src="./assets/shield-codeeditor.svg" width="135" alt="Code Editor: write and run code in the browser"></picture>
+<picture><img src="./assets/shield-movie.svg" width="135" alt="Movie Tracker API: saving and searching film recommendations"></picture>
+<picture><img src="./assets/shield-hospital.svg" width="135" alt="Hospital Manager: logins and appointment booking"></picture>
+<picture><img src="./assets/shield-hostel.svg" width="135" alt="Hostel Manager: rooms, mess dues and complaints"></picture>
+<picture><img src="./assets/shield-grader.svg" width="135" alt="Answer Grader: scoring written exam answers"></picture>
+</p>
 
 </div>
 
 <details>
-<summary><picture><img src="./assets/work-babel.svg" width="93.6%" align="middle" alt="Babel: a two-pass AI translator"></picture></summary>
+<summary><b>Read the scrolls</b> · what each one does</summary>
+<br>
 
-> A translator that works in two passes: a literal one first, then a context-aware one, so the result sounds like a person wrote it. It won at two hackathons.
->
-> **[Visit the Babel repository →](https://github.com/urviiigupta/BABEL)**
-
-</details>
-
-<details>
-<summary><picture><img src="./assets/work-codeeditor.svg" width="93.6%" align="middle" alt="Code Editor: write and run code in the browser"></picture></summary>
-
-> An editor that lets you write code and run it from the browser, with execution handled by Judge0.
->
-> **[Visit the Code Editor repository →](https://github.com/urviiigupta/CodeEditor)**
-
-</details>
-
-<details>
-<summary><picture><img src="./assets/work-movie.svg" width="93.6%" align="middle" alt="Movie Tracker API: saving and searching film recommendations"></picture></summary>
-
-> An ASP.NET Core Web API for storing and searching film recommendations, with input validation, LINQ filtering, logging and graceful error handling.
->
-> **[Visit the Movie Tracker repository →](https://github.com/urviiigupta/MovieTrackerApi)**
-
-</details>
-
-<details>
-<summary><picture><img src="./assets/work-hospital.svg" width="93.6%" align="middle" alt="Hospital Manager: logins and appointment booking"></picture></summary>
-
-> Separate logins for patients and doctors, plus appointment booking, backed by a SQL database.
->
-> **[Visit the Hospital Manager repository →](https://github.com/urviiigupta/DBMS_Project)**
-
-</details>
-
-<details>
-<summary><picture><img src="./assets/work-hostel.svg" width="93.6%" align="middle" alt="Hostel Manager: rooms, mess dues and complaints"></picture></summary>
-
-> Hostel administration in one place: rooms, mess dues, complaints and grants, each behind role-based logins.
->
-> **[Visit the Hostel Manager repository →](https://github.com/urviiigupta/SE_Project)**
-
-</details>
-
-<details>
-<summary><picture><img src="./assets/work-grader.svg" width="93.6%" align="middle" alt="Answer Grader: scoring subjective answers"></picture></summary>
-
-> Marks subjective exam answers automatically, using natural language processing and a language model.
->
-> **[Visit the Answer Grader repository →](https://github.com/urviiigupta/IRProject)**
+- **[Babel](https://github.com/urviiigupta/BABEL)** · React, OpenAI, Azure<br>Translates in two passes, literal first and then in context, so the result sounds like a person wrote it. Won at two hackathons.
+- **[Code Editor](https://github.com/urviiigupta/CodeEditor)** · React, Vite, Judge0<br>Write code and run it from the browser, with execution handled by Judge0.
+- **[Movie Tracker API](https://github.com/urviiigupta/MovieTrackerApi)** · C#, ASP.NET Core<br>Stores and searches film recommendations, with input validation, LINQ filtering, logging and error handling.
+- **[Hospital Manager](https://github.com/urviiigupta/DBMS_Project)** · React, Express, MySQL<br>Separate logins for patients and doctors, plus appointment booking, backed by a SQL database.
+- **[Hostel Manager](https://github.com/urviiigupta/SE_Project)** · React, Express, MongoDB<br>Rooms, mess dues, complaints and grants in one place, each behind role-based logins.
+- **[Answer Grader](https://github.com/urviiigupta/IRProject)** · Python, NLTK, OpenAI<br>Marks subjective exam answers automatically, using natural language processing and a language model.
 
 </details>
 

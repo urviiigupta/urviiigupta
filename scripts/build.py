@@ -7,7 +7,7 @@ import random
 
 import creatures as cast
 from creatures import border, snowfield, stars
-from pixel import ASSETS, Layer, Scene, font, paths, text_width
+from pixel import ASSETS, Layer, Scene, font, paths, rgb, text_width
 
 NAME = "Urvi Gupta"
 ROLE = "CONSULTANT AT MICROSOFT"
@@ -28,7 +28,9 @@ ICONS = {
     "shield": ("XXXXXXXXXXXXX", "XoooooXoooooX", "XoooooXoooooX", "XoXXXXXXXXXoX", "XoooooXoooooX",
                "XoooooXoooooX", ".XooooXooooX.", ".XooooXooooX.", "..XoooXoooX..", "...XooXooX...",
                "....XXXXX....", "......X......"),
-    "keep": ("X.X.X...X.X.X", "XXXXX...XXXXX", ".XoX.X.X.XoX.", ".XXX.XXX.XXX.", ".XXXXXXXXXXX.", ".XoXXXXXXXoX.",
+    "cross": ("...XXXXo...", "...XXXXo...", "...XXXXo...", "XXXXXXXXXXo", "XXXXXXXXXXo", "XXXXXXXXXXo",
+              "XXXXXXXXXXo", "oooXXXXoooo", "...XXXXo...", "...XXXXo...", "...ooooo..."),
+    "keep":  ("X.X.X...X.X.X", "XXXXX...XXXXX", ".XoX.X.X.XoX.", ".XXX.XXX.XXX.", ".XXXXXXXXXXX.", ".XoXXXXXXXoX.",
              ".XXXXXXXXXXX.", ".XXXXoooXXXX.", ".XXXoooooXXX.", ".XXXoooooXXX.", "XXXXoooooXXXX"),
     "quill": ("..........XXX", "........XXXXX", ".......XXXoX.", ".....XXXXoXX.", "....XXXXoXX..", "...XXXXoXX...",
               "...XXXoXX....", "..XXXoXX.....", "..XXoX.......", "..XoX........", "..o..........", ".o..........."),
@@ -215,44 +217,32 @@ def armoury():
 
 
 # ---------------------------------------------------------------- deeds (projects)
-def work(name, title, line, tags, icon, honour=None):
-    W, H = 264, 39
-    s = Scene(W, H, "%s: %s Built with %s. Select to unfold." % (title.title(), line, ", ".join(tags)))
+def shield(name, title, icon, field, honour=None):
+    """A house shield above the project's name. An `honour` line gets the shield a gold rim."""
+    W, H = 45, 63
+    s = Scene(W, H, " ".join(title).title() + (", " + honour if honour else ""))
     g = Layer(W, H)
-    g.rect(1, 6, 262, 32, INK)
-    g.rect(2, 7, 260, 30, "#4a5b86")
-    g.rect(3, 8, 258, 28, "#151f3a")
-    g.dither(3, 8, 258, 28, "#1b2749", 3)
-    g.rect(3, 34, 258, 2, "#101830")
-    g.rect(7, 12, 23, 21, GOLD)
-    g.rect(8, 13, 21, 19, "#0a1020")
+    g.poly([(4, 0), (40, 0), (40, 21), (37, 29), (31, 36), (22, 44), (13, 36), (7, 29), (4, 21)], INK)
+    g.poly([(5, 1), (39, 1), (39, 21), (36, 28), (30, 35), (22, 42), (14, 35), (8, 28), (5, 21)],
+           GOLD if honour else "#8ea0cc")
+    g.poly([(7, 3), (37, 3), (37, 20), (34, 27), (29, 33), (22, 39), (15, 33), (10, 27), (7, 20)], field)
+    g.rect(9, 5, 2, 15, "#%02x%02x%02x" % tuple(c + (255 - c) // 7 for c in rgb(field)[:3]))
     art = ICONS[icon]
-    g.sprite(18 - len(art[0]) // 2, 22 - len(art) // 2, art, PALE)
-    g.text(36, 13, title, CAPS, "#f1f5ff", outline=INK)
-    g.text(36, 21, line, BODY, "#b9cbee")
-    g.text(36, 29, "  -  ".join(tags), BODY, "#e2b96d")
-    assert 36 + text_width(line, BODY) <= 252, "description too long: " + name
+    g.sprite(22 - len(art[0]) // 2, 17 - len(art) // 2, art, PALE)
 
     rnd = random.Random(name)
-    up, drip = 2, 1
-    for x in range(1, 263):
-        if x % 3 == 0:
-            up = max(1, min(3, up + rnd.choice((-1, 0, 1))))
-            drip = max(0, min(2, drip + rnd.choice((-1, 0, 1))))
-        g.rect(x, 6 - up, 1, up + 1 + drip, "#eaf2fe")
-        g.dot(x, 6 + drip, "#a7bae0")
-    for x in rnd.sample(range(8, 252), 9):
-        g.rect(x, 8, 1, rnd.randrange(2, 5), "#cfe4fb")
-    if honour:
-        w = text_width(honour, BODY) + 9
-        g.rect(246 - w, 10, w, 9, GOLD)
-        g.rect(247 - w, 11, w - 2, 7, "#8e2430")
-        g.text(251 - w, 12, honour, BODY, "#ffe9bd")
+    g.rect(5, 0, 35, 2, "#eaf2fe")
+    for x in rnd.sample(range(12, 34), 4):
+        g.rect(x, 2, 1, rnd.randrange(1, 3), "#cfe4fb")
+
+    g.rect(0, 47, W, 16, INK)
+    g.rect(1, 48, W - 2, 14, "#141d36")
+    g.rect(1, 48, W - 2, 1, GOLD)
+    for row, line in enumerate(title + ((honour,) if honour else ())):
+        assert text_width(line, BODY) <= 41, "too wide for the plaque: " + line
+        g.text(22, 50 + row * 6, line, BODY, "#ffd98a" if line == honour else "#f1f5ff", align="center")
     s.layer(g)
-    arrow = Layer(W, H)
-    arrow.sprite(248, 28, ("XX...XX", ".XX.XX.", "..XXX..", "...X..."), BRASS)
-    s.add(s.move("bob", paths(arrow.im), ((0, 0, 0), (50, 0, 2), (100, 0, 0)), 1.2))
-    s.save("work-%s.svg" % name)
+    s.save("shield-%s.svg" % name)
 
 
 # ---------------------------------------------------------------- button
@@ -306,18 +296,12 @@ if __name__ == "__main__":
     header("title-deeds.svg", "Deeds", "shield")
     header("title-watch.svg", "The Long Watch", "raven")
     armoury()
-    work("babel", "BABEL", "A two-pass AI translator: literal first, then in context.",
-         ("React", "OpenAI", "Azure"), "tower", "2x WINNER")
-    work("codeeditor", "CODE EDITOR", "Write and run code in the browser, in many languages.",
-         ("React", "Vite", "Judge0"), "code")
-    work("movie", "MOVIE TRACKER API", "A tidy API for saving and searching film picks.",
-         ("C#", "ASP.NET Core"), "reel")
-    work("hospital", "HOSPITAL MANAGER", "Patient and doctor logins, with appointment booking.",
-         ("React", "Express", "MySQL"), "shield")
-    work("hostel", "HOSTEL MANAGER", "Rooms, mess dues and complaints, with role-based logins.",
-         ("React", "Express", "MongoDB"), "keep")
-    work("grader", "ANSWER GRADER", "Scores written exam answers with NLP and a language model.",
-         ("Python", "NLTK", "OpenAI"), "quill")
+    shield("babel", ("BABEL",), "tower", "#63202c", "2x winner")
+    shield("codeeditor", ("CODE", "EDITOR"), "code", "#22345f")
+    shield("movie", ("MOVIE", "TRACKER"), "reel", "#42285a")
+    shield("hospital", ("HOSPITAL", "MANAGER"), "cross", "#1a4438")
+    shield("hostel", ("HOSTEL", "MANAGER"), "keep", "#55391b")
+    shield("grader", ("ANSWER", "GRADER"), "quill", "#1f4b58")
     footer()
     play_button()
     for f in sorted(ASSETS.glob("*.svg")):
