@@ -1,51 +1,96 @@
 <div align="center">
 
-<img src="./assets/hero.svg" width="100%" alt="Hi, I'm Urvi Gupta: Consultant at Microsoft, full-stack developer and AI tinkerer from Delhi" />
+<picture><img src="./assets/hero.svg" width="846" alt="Urvi Gupta, Consultant at Microsoft. Pixel art: an ember drake breathes fire over a snowbound keep while hooded frost revenants march below."></picture>
 
-<a href="https://linkedin.com/in/urvigupta20"><img src="./assets/btn-linkedin.svg" width="200" alt="Say hi on LinkedIn" /></a>
+<a href="https://linkedin.com/in/urvigupta20"><img src="./assets/btn-raven.svg" width="321" alt="Send a raven: find me on LinkedIn"></a>
 
-<img src="./assets/title-about.svg" width="100%" alt="about me" />
+<picture><img src="./assets/title-armoury.svg" width="846" alt="The Armoury"></picture>
 
-<img src="./assets/about.svg" width="100%" alt="Consultant at Microsoft, from Delhi. Studied CSE at Shiv Nadar, class of 2026. Builds web apps, AI experiments and tiny games. Won Hackdata 2024 and Startathon 2024." />
+<picture><img src="./assets/toolbox.svg" width="846" alt="Languages: Python, JavaScript, TypeScript, C++, C#, SQL. Frameworks: React, Node.js, Express, Tailwind, .NET, Flutter. Data, cloud and AI: MySQL, MongoDB, Azure, Power Platform, Hugging Face, PyTorch."></picture>
 
-<img src="./assets/title-toolbox.svg" width="100%" alt="my little toolbox" />
+<picture><img src="./assets/title-deeds.svg" width="846" alt="Deeds"></picture>
 
-<img src="./assets/toolbox.svg" width="100%" alt="Python, JavaScript, TypeScript, C++, C#, SQL, React, Node.js, Express, Tailwind, .NET, Flutter, MySQL, MongoDB, Azure, Power Platform, Hugging Face, PyTorch" />
-
-<img src="./assets/title-projects.svg" width="100%" alt="things i've made" />
-
-<a href="https://github.com/urviiigupta/BABEL"><img src="./assets/card-babel.svg" width="410" alt="Babel: a two-pass AI translator, winner of two hackathons" /></a>
-<a href="https://github.com/urviiigupta/CodeEditor"><img src="./assets/card-codeeditor.svg" width="410" alt="Code Editor: write and run code in the browser" /></a>
-<a href="https://github.com/urviiigupta/MovieTrackerApi"><img src="./assets/card-movie.svg" width="410" alt="Movie Tracker API: ASP.NET Core API for movie recommendations" /></a>
-<a href="https://github.com/urviiigupta/DBMS_Project"><img src="./assets/card-hospital.svg" width="410" alt="Hospital Manager: logins and appointment booking" /></a>
-<a href="https://github.com/urviiigupta/SE_Project"><img src="./assets/card-hostel.svg" width="410" alt="Hostel Manager: rooms, mess dues and complaints" /></a>
-<a href="https://github.com/urviiigupta/IRProject"><img src="./assets/card-grader.svg" width="410" alt="Answer Grader: scores subjective answers with NLP" /></a>
+<sub>Select a banner to unfold its story.</sub>
 
 </div>
 
 <details>
-<summary><b>🎮 psst… open my playground</b></summary>
-<br/>
+<summary><picture><img src="./assets/work-babel.svg" width="93.6%" align="middle" alt="Babel: a two-pass AI translator"></picture></summary>
 
-| toy | what it does |
+> A translator that works in two passes: a literal one first, then a context-aware one, so the result sounds like a person wrote it. It won at two hackathons.
+>
+> **[Visit the Babel repository →](https://github.com/urviiigupta/BABEL)**
+
+</details>
+
+<details>
+<summary><picture><img src="./assets/work-codeeditor.svg" width="93.6%" align="middle" alt="Code Editor: write and run code in the browser"></picture></summary>
+
+> An editor that lets you write code and run it from the browser, with execution handled by Judge0.
+>
+> **[Visit the Code Editor repository →](https://github.com/urviiigupta/CodeEditor)**
+
+</details>
+
+<details>
+<summary><picture><img src="./assets/work-movie.svg" width="93.6%" align="middle" alt="Movie Tracker API: saving and searching film recommendations"></picture></summary>
+
+> An ASP.NET Core Web API for storing and searching film recommendations, with input validation, LINQ filtering, logging and graceful error handling.
+>
+> **[Visit the Movie Tracker repository →](https://github.com/urviiigupta/MovieTrackerApi)**
+
+</details>
+
+<details>
+<summary><picture><img src="./assets/work-hospital.svg" width="93.6%" align="middle" alt="Hospital Manager: logins and appointment booking"></picture></summary>
+
+> Separate logins for patients and doctors, plus appointment booking, backed by a SQL database.
+>
+> **[Visit the Hospital Manager repository →](https://github.com/urviiigupta/DBMS_Project)**
+
+</details>
+
+<details>
+<summary><picture><img src="./assets/work-hostel.svg" width="93.6%" align="middle" alt="Hostel Manager: rooms, mess dues and complaints"></picture></summary>
+
+> Hostel administration in one place: rooms, mess dues, complaints and grants, each behind role-based logins.
+>
+> **[Visit the Hostel Manager repository →](https://github.com/urviiigupta/SE_Project)**
+
+</details>
+
+<details>
+<summary><picture><img src="./assets/work-grader.svg" width="93.6%" align="middle" alt="Answer Grader: scoring subjective answers"></picture></summary>
+
+> Marks subjective exam answers automatically, using natural language processing and a language model.
+>
+> **[Visit the Answer Grader repository →](https://github.com/urviiigupta/IRProject)**
+
+</details>
+
+<details>
+<summary><b>Lesser scrolls</b> · smaller experiments</summary>
+<br>
+
+| experiment | what it does |
 | --- | --- |
-| 🌸 [Birthday Flowers](https://github.com/urviiigupta/Birthday-flowers) | CSS flowers blooming under a night sky |
-| 🐜 [Ant Squisher](https://github.com/urviiigupta/ant-squisher) | squish the ants before they take over |
-| ⚡ [Pokémon Battle](https://github.com/urviiigupta/PokeAPI) | pick your Pokémon and fight the computer |
-| 📺 [Screen Share](https://github.com/urviiigupta/screen-sharing-app) | live screen sharing over Socket.IO |
-| 🦋 [Flutter minis](https://github.com/urviiigupta/Appdev) | little apps from learning Flutter |
+| [Birthday Flowers](https://github.com/urviiigupta/Birthday-flowers) | CSS flowers blooming under a night sky |
+| [Ant Squisher](https://github.com/urviiigupta/ant-squisher) | squash the ants before they take over |
+| [Pokémon Battle](https://github.com/urviiigupta/PokeAPI) | pick your Pokémon and fight the computer |
+| [Screen Share](https://github.com/urviiigupta/screen-sharing-app) | live screen sharing over Socket.IO |
+| [Flutter minis](https://github.com/urviiigupta/Appdev) | small apps from learning Flutter |
 
 </details>
 
 <div align="center">
 
-<img src="./assets/title-snake.svg" width="100%" alt="snack time" />
+<picture><img src="./assets/title-watch.svg" width="846" alt="The Long Watch"></picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/urviiigupta/urviiigupta/output/snake-dark.svg" />
-  <img src="https://raw.githubusercontent.com/urviiigupta/urviiigupta/output/snake.svg" width="100%" alt="A pink snake munching through my contribution graph" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/urviiigupta/urviiigupta/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/urviiigupta/urviiigupta/output/snake.svg" width="100%" alt="A candle-gold snake winding through my contribution graph">
 </picture>
 
-<img src="./assets/footer.svg" width="100%" alt="Thanks for stopping by!" />
+<picture><img src="./assets/footer.svg" width="846" alt="Until next time. Pixel art: a drake asleep in the snow and a wolf howling at the moon."></picture>
 
 </div>
