@@ -56,6 +56,8 @@
 
 <a href="https://urviiigupta.github.io/defend-the-wall/"><img src="./assets/btn-play.svg" width="393" alt="Play Defend the Wall: a mini game where you burn ice walkers"></a>
 
+<a href="https://urviiigupta.github.io/the-library/"><img src="./assets/btn-library.svg" width="393" alt="The Library: books turned into games"></a>
+
 <picture><img src="./assets/footer.svg" width="846" alt="Until next time. Pixel art: a drake asleep in the snow and a wolf howling at the moon."></picture>
 
 </div>

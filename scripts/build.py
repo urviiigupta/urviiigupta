@@ -7,7 +7,7 @@ import random
 
 import creatures as cast
 from creatures import border, snowfield, stars
-from pixel import ASSETS, Layer, Scene, font, paths, rgb, text_width
+from pixel import ASSETS, SCALE, Layer, Scene, font, paths, rgb, text_width
 
 NAME = "Urvi Gupta"
 ROLE = "CONSULTANT AT MICROSOFT"
@@ -288,6 +288,26 @@ def play_button():
     return W * 3
 
 
+def library_button(width):
+    words = ("THE LIBRARY", "books turned into games")
+    W, H = max(width, 42 + max(text_width(words[0], CAPS), text_width(words[1], BODY))), 32
+    s = Scene(W, H, "The Library: books turned into games")
+    g = Layer(W, H)
+    g.rect(0, 1, W, H - 2, INK)
+    g.rect(1, 0, W - 2, H, INK)
+    g.rect(1, 1, W - 2, H - 2, GOLD)
+    g.rect(2, 2, W - 4, H - 4, "#4a3418")
+    g.dither(2, H // 2, W - 4, H // 2 - 2, "#2e1f0c", 9)
+    g.rect(7, 7, 19, 18, GOLD)
+    g.rect(8, 8, 17, 16, "#141d36")
+    g.sprite(10, 11, (".XXXX...XXXX.", "XooooX.XooooX", "XoXXooXooXXoX", "XoooooXoooooX", "XoXXooXooXXoX",
+                      "XoooooXoooooX", "XoooooXoooooX", ".XXXXoXoXXXX.", ".....XXX....."), BRASS)
+    g.text(33, 9, words[0], CAPS, "#ffe9bd", outline=INK)
+    g.text(33, 20, words[1], BODY, "#f4c56c", outline=INK)
+    s.layer(g)
+    s.save("btn-library.svg")
+
+
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
     hero()
@@ -303,6 +323,6 @@ if __name__ == "__main__":
     shield("hostel", ("HOSTEL", "MANAGER"), "keep", "#55391b")
     shield("grader", ("ANSWER", "GRADER"), "quill", "#1f4b58")
     footer()
-    play_button()
+    library_button(play_button() // SCALE)
     for f in sorted(ASSETS.glob("*.svg")):
         print("%-22s %6.1f KB" % (f.name, f.stat().st_size / 1024))
